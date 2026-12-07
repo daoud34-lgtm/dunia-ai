@@ -2620,6 +2620,11 @@ async function loadAgents() {
       opt.title = a.desc;
       sel.appendChild(opt);
     });
+    const mobSel = $("#agent-select-mob");
+    if (mobSel) {
+      mobSel.innerHTML = sel.innerHTML;
+      mobSel.value = state.agent?.id || "";
+    }
     // Existing agents in modal
     const list = $("#agent-existing-list");
     if (list) {
@@ -3730,6 +3735,7 @@ function bindEvents() {
     burgerBtn.onclick = (e) => {
       e.stopPropagation();
       mobileMenu.classList.toggle("open");
+      if (mobileMenu.classList.contains("open")) syncMobile();
     };
 
     // Sync mobile selects with desktop selects
