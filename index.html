@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' cdn.jsdelivr.net; style-src 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com; font-src fonts.gstatic.com; connect-src api.mistral.ai; img-src data: blob:; object-src 'none'; base-uri 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' cdn.jsdelivr.net; style-src 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com; font-src fonts.gstatic.com; connect-src api.groq.com; img-src data: blob:; object-src 'none'; base-uri 'none';">
 <title>DUNIA AI — Assistant IA personnel</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1664,14 +1664,14 @@ body::before { display: none; }
     <div class="corner-deco corner-bl"></div>
     <div class="corner-deco corner-br"></div>
     <div class="modal-header">
-      <div class="modal-title">⬡ ACTIVATION API MISTRAL</div>
+      <div class="modal-title">⬡ ACTIVATION API GROQ</div>
       <button class="modal-close" id="close-api-modal">✕</button>
     </div>
     <div class="modal-body">
 
       <!-- FORMULAIRE -->
       <div class="field-group">
-        <label class="field-label">🔑 Clé API Mistral</label>
+        <label class="field-label">🔑 Clé API Groq</label>
         <input type="password" class="field-input" id="api-key-input" placeholder="Collez votre clé ici…">
         <div class="field-hint">Format : min. 20 caractères — ex. <code style="font-family:var(--font-mono);color:var(--text-code);font-size:11px">sk-xxxxxxxxxxxxxxxxxxxxxxxx</code></div>
       </div>
@@ -1686,20 +1686,20 @@ body::before { display: none; }
 
       <!-- INFO TUTORIEL -->
       <div class="info-block" style="margin-top:12px">
-        <strong>✦ Free Tier Mistral AI — Chiffres Officiels 2025</strong><br>
-        Le Free Tier de Mistral AI donne accès aux modèles via l'API sans abonnement payant. Les limites exactes dépendent du modèle utilisé, mais typiquement :
+        <strong>✦ GroqCloud — Gratuit, sans carte bancaire</strong><br>
+        Groq propose un plan gratuit avec accès aux modèles via l'API. Les limites varient selon le modèle utilisé, mais typiquement :
         <ul style="padding-left:16px;margin-top:8px;line-height:2">
-          <li>Modèles légers (Ministral, Mistral Small) : <strong>~1 req/sec</strong>, plusieurs dizaines de milliers de tokens/min</li>
-          <li>Modèles large (Mistral Large, Codestral) : <strong>~500 req/heure</strong>, limites adaptées</li>
-          <li>Aucun frais de carte bancaire pour commencer</li>
+          <li>Modèles légers (GPT-OSS 20B, Llama 8B) : <strong>très rapides</strong>, quota généreux de requêtes/minute</li>
+          <li>Modèles larges (GPT-OSS 120B, Llama 70B) : <strong>limites plus resserrées</strong></li>
+          <li>Aucun frais, aucune carte bancaire pour commencer</li>
         </ul>
-        <div style="margin-top:8px;font-size:12px;color:var(--text-dim)">▸ Consultez <code>console.mistral.ai</code> → votre tableau de bord pour voir vos quotas en temps réel.</div>
+        <div style="margin-top:8px;font-size:12px;color:var(--text-dim)">▸ Consultez <code>console.groq.com/keys</code> → votre tableau de bord pour voir vos quotas en temps réel.</div>
       </div>
 
       <!-- ÉTAPES -->
       <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--cyan);margin:14px 0 10px;opacity:0.7">PROCÉDURE EN 4 ÉTAPES</div>
       <ol class="step-list">
-        <li>Ouvrez <strong><code>console.mistral.ai</code></strong> dans votre navigateur</li>
+        <li>Ouvrez <strong><code>console.groq.com</code></strong> dans votre navigateur</li>
         <li>Cliquez sur <strong>"Sign Up"</strong> → créez votre compte (email + mot de passe, ou OAuth Google)</li>
         <li>Dans le menu latéral, allez dans <strong>"API Keys"</strong> → cliquez <strong>"Create new key"</strong> → nommez-la (ex. <em>dunia-key</em>)</li>
         <li>Copiez la clé générée (visible <strong>une seule fois</strong>) → collez-la dans le champ ci-dessus</li>
@@ -1707,11 +1707,11 @@ body::before { display: none; }
 
       <div class="success-block">
         <strong>🔒 Persistance garantie 365 jours</strong><br>
-        Votre clé API est stockée dans un cookie sécurisé <strong>ET</strong> dans le stockage local de votre navigateur. Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.mistral.ai</code>.
+        Votre clé API est stockée dans un cookie sécurisé <strong>ET</strong> dans le stockage local de votre navigateur. Elle est automatiquement restaurée à chaque visite et n'est jamais transmise à aucun serveur tiers — uniquement envoyée directement à <code style="font-size:11px;color:var(--neon)">api.groq.com</code>.
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--text-dim);text-align:center">
-        Documentation officielle : <a href="https://docs.mistral.ai" target="_blank" style="color:var(--cyan)">docs.mistral.ai</a>
+        Documentation officielle : <a href="https://console.groq.com/docs" target="_blank" style="color:var(--cyan)">console.groq.com/docs</a>
       </div>
     </div>
   </div>
@@ -1925,11 +1925,11 @@ body::before { display: none; }
         <div class="wizard-dot" id="wdot-3"></div>
       </div>
       <div class="wizard-title">Bienvenue sur DUNIA AI</div>
-      <div class="wizard-subtitle">Votre assistant IA personnel, configuré selon votre vision.<br>Commençons par activer votre accès Mistral.</div>
+      <div class="wizard-subtitle">Votre assistant IA personnel, configuré selon votre vision.<br>Commençons par activer votre accès Groq (gratuit).</div>
       <div class="field-group">
-        <label class="field-label">🔑 Clé API Mistral <span style="color:var(--danger)">*</span></label>
-        <input type="password" class="field-input" id="wizard-api-key" placeholder="Collez votre clé API Mistral ici…">
-        <div class="field-hint">Obtenez votre clé gratuite sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--cyan)">console.mistral.ai</a> → API Keys</div>
+        <label class="field-label">🔑 Clé API Groq <span style="color:var(--danger)">*</span></label>
+        <input type="password" class="field-input" id="wizard-api-key" placeholder="Collez votre clé API Groq ici…">
+        <div class="field-hint">Obtenez votre clé gratuite sur <a href="https://console.groq.com/keys" target="_blank" style="color:var(--cyan)">console.groq.com/keys</a> — sans carte bancaire</div>
       </div>
       <div class="btn-row" style="border-top:none;padding-top:0">
         <button class="btn-primary" id="wizard-step1-next" style="width:100%;justify-content:center;display:flex">CONTINUER →</button>
@@ -1969,11 +1969,11 @@ body::before { display: none; }
         <div class="wizard-dot active"></div>
       </div>
       <div class="wizard-title" id="wizard-step3-title">Génération des Agents IA</div>
-      <div class="wizard-subtitle" id="wizard-step3-sub">Mistral analyse votre profil et crée 20 agents ultra-spécialisés…</div>
+      <div class="wizard-subtitle" id="wizard-step3-sub">L'IA analyse votre profil et crée 20 agents ultra-spécialisés…</div>
       <div class="wizard-generating" id="wizard-gen-loader">
         <div class="wizard-gen-icon">⚙</div>
         <div class="wizard-gen-status">GÉNÉRATION EN COURS…</div>
-        <div class="wizard-gen-detail" id="wizard-gen-detail">Connexion à Mistral AI…</div>
+        <div class="wizard-gen-detail" id="wizard-gen-detail">Connexion à GroqCloud…</div>
       </div>
       <div id="wizard-agents-preview" style="display:none">
         <div class="agent-gen-grid" id="wizard-agents-grid"></div>
@@ -2101,26 +2101,11 @@ body::before { display: none; }
 // CONFIG
 // ════════════════════════════════════════
 const MODELS = [
-  { id:"mistral-large-2512",          name:"🔥 Mistral Omega — Le Plus Puissant",  badge:"🔥 Puissant",  desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-medium-2508",         name:"⚡ Mistral Zenith — Meilleur Ratio",   badge:"⚡ Rapide",    desc:"Meilleur rapport qualité/vitesse pour usage quotidien",       tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"codestral-2508",              name:"💻 CodeForge (Codestral) — Code",      badge:"💻 Code",      desc:"Expert génération et optimisation de code, tous langages",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-2512",               name:"💻 DevMind Ultra — Dev Full-Stack",    badge:"💻 Dev",       desc:"Développement full-stack, architecture, debugging avancé",    tokens:50000,  ctx:"4M",   temp:0.48 },
-  { id:"devstral-medium-2507",        name:"💻 DevPulse Medium — Dev Quotidien",   badge:"💻 Dev",       desc:"Équilibre parfait pour le développement quotidien",           tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"devstral-small-2507",         name:"⚡ DevSpark Lite — Dev Rapide",        badge:"⚡ Rapide",    desc:"Rapide et léger pour tâches dev simples",                     tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-8b-2512",           name:"⚡ MicroGenius 8B — Usage Quotidien",  badge:"⚡ Rapide",    desc:"Compact, rapide, parfait pour questions et tâches courantes", tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-3b-2512",           name:"⚡ NanoMind 3B — Ultra Rapide",        badge:"⚡ Ultra",     desc:"Ultra-rapide, idéal pour micro-tâches et réponses rapides",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"ministral-14b-2512",          name:"🔥 MiniTitan 14B — Haute Performance", badge:"🔥 Puissant",  desc:"Performance dense, efficacité maximale, meilleur 14B",        tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"magistral-medium-2509",       name:"🔥 MagiCore — Raisonnement",          badge:"🔥 Raisonnement", desc:"Puissance maîtrisée pour raisonnement et analyse",          tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"magistral-small-2509",        name:"⚡ MagiSwift — Raisonnement Rapide",  badge:"⚡ Rapid-Reason", desc:"Raisonnement rapide et précis, contexte 1B",               tokens:75000,  ctx:"1B",   temp:0.48 },
-  { id:"mistral-medium-2505",         name:"🔥 Mistral Equinox — Contexte Long",  badge:"🔥 Long ctx",  desc:"Contexte 375k tokens, analyses de longs documents",           tokens:375000, ctx:"-",    temp:0.48 },
-  { id:"mistral-small-2506",          name:"⚡ Mistral Flash — Instantané",       badge:"⚡ Flash",     desc:"Réponses instantanées, faible latence, très économique",       tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"mistral-small-2603",          name:"⚡ Mistral Nova — Contexte Long",     badge:"⚡ Long ctx",  desc:"Contexte très large 375k, analyse de longues conversations",  tokens:375000, ctx:"-",    temp:1.44 },
-  { id:"labs-mistral-small-creative", name:"✨ CreatiFlow — Créatif",             badge:"✨ Créatif",   desc:"Explosion créative pour brainstorming et idées innovantes",   tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"open-mistral-nemo",           name:"⚡ Nemo OpenCore — Open Source",      badge:"⚡ Open",      desc:"Polyvalent, open-source, fiable et gratuit",                  tokens:50000,  ctx:"4M",   temp:0.42 },
-  { id:"pixtral-12b-2409",            name:"👁 Pixtral Vision — Analyse Images",  badge:"👁 Vision",    desc:"Analyse visuelle multimodale, comprend images et texte",       tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"pixtral-large-2411",          name:"👁 Pixtral OmniSight — Vision Pro",   badge:"👁 Vision Pro", desc:"Vision premium, compréhension profonde d'images complexes",  tokens:50000,  ctx:"4M",   temp:0.42, vision:true },
-  { id:"voxtral-mini-2507",           name:"🎵 Voxtral Echo — Audio Léger",       badge:"🎵 Audio",     desc:"Traitement audio, transcription légère et précise",            tokens:50000,  ctx:"4M",   temp:0.42, audio:true },
-  { id:"voxtral-small-2507",          name:"🎵 Voxtral Sonic — Audio Rapide",     badge:"🎵 Audio",     desc:"Audio rapide, transcription intelligente multi-langues",       tokens:50000,  ctx:"4M",   temp:0.42, audio:true }
+  { id:"openai/gpt-oss-120b",        name:"🔥 GPT Titan 120B — Le Plus Puissant",  badge:"🔥 Puissant",  desc:"Raisonnement complexe, analyse longue, meilleure qualité",   tokens:32768,  ctx:"131K",  temp:0.42 },
+  { id:"llama-3.3-70b-versatile",    name:"✦ Llama Universel 70B — Polyvalent",  badge:"✦ Polyvalent", desc:"Polyvalent et fiable, excellent pour tous les usages",        tokens:32768,  ctx:"131K",  temp:0.48 },
+  { id:"openai/gpt-oss-20b",         name:"⚡ GPT Flash 20B — Ultra Rapide",     badge:"⚡ Rapide",    desc:"Ultra-rapide, parfait pour questions et tâches courantes",  tokens:32768,  ctx:"131K",  temp:0.42 },
+  { id:"llama-3.1-8b-instant",       name:"⚡ Llama Turbo 8B — Instantané",     badge:"⚡ Instant",   desc:"Réponses instantanées, faible latence, très économique",     tokens:32768,  ctx:"131K",  temp:0.42 },
+  { id:"qwen/qwen3.8-27b",           name:"👁 Qwen Vision 27B — Multimodal",  badge:"👁 Vision",    desc:"Multimodal : analyse d'images et texte, raisonnement",        tokens:16384,  ctx:"131K",  temp:0.42, vision:true }
 ];
 
 const DB_NAME = "VOANH_AI_DB";
@@ -2131,7 +2116,7 @@ let state = {
   chatId: null,
   messages: [],
   agent: null,
-  model: "codestral-2508",
+  model: "openai/gpt-oss-120b",
   globalMemories: [],
   aiConfig: null, // {name, goal} from wizard
   attachedFile: null  // {type, data, name, mimeType}
@@ -2321,7 +2306,7 @@ function renderMessages() {
       <div class="welcome-banner">
         <div class="wv-logo">DUNIA AI</div>
         <div class="wv-sub">Assistant IA personnel</div>
-        <p>Organisez vos idées, créez vos agents spécialisés, analysez vos projets et automatisez vos tâches avec Mistral AI.</p>
+        <p>Organisez vos idées, créez vos agents spécialisés, analysez vos projets et automatisez vos tâches avec l’IA.</p>
       </div>`;
     return;
   }
@@ -2568,7 +2553,7 @@ async function _sendMessageOriginal() {
     updateContextMeter();
     const agentTemp = state.agent?.temperature !== undefined ? state.agent.temperature : model.temp;
     const agentMaxTok = state.agent?.maxTokens || 4096;
-    const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${state.apiKey}`,
@@ -2620,6 +2605,11 @@ async function loadAgents() {
       opt.title = a.desc;
       sel.appendChild(opt);
     });
+    const mobSel = $("#agent-select-mob");
+    if (mobSel) {
+      mobSel.innerHTML = sel.innerHTML;
+      mobSel.value = state.agent?.id || "";
+    }
     // Existing agents in modal
     const list = $("#agent-existing-list");
     if (list) {
@@ -2772,8 +2762,8 @@ function initFileUpload() {
     const file = e.target.files[0];
     if (!file) return;
     const model = MODELS.find(m => m.id === state.model);
-    const isVision = model?.vision || state.model.includes('pixtral');
-    const isAudio = model?.audio || state.model.includes('voxtral');
+    const isVision = !!model?.vision;
+    const isAudio = !!model?.audio;
     const isImage = file.type.startsWith('image/');
     const isAudioFile = file.type.startsWith('audio/');
     if (isImage) {
@@ -2831,8 +2821,8 @@ async function sendMessage() {
   }
 
   const model = MODELS.find(m => m.id === state.model) || MODELS[0];
-  const isVision = state.model.includes('pixtral');
-  const isAudio = state.model.includes('voxtral');
+  const isVision = !!(MODELS.find(m => m.id === state.model) || MODELS[0]).vision;
+  const isAudio = !!(MODELS.find(m => m.id === state.model) || MODELS[0]).audio;
 
   if (state.attachedFile && (isVision || isAudio)) {
     // Multi-modal message
@@ -2856,7 +2846,7 @@ async function sendMessage() {
     // Build multimodal content
     let msgContent = [];
     if (state.attachedFile.type === 'image') {
-      msgContent.push({ type: "image_url", image_url: state.attachedFile.data });
+      msgContent.push({ type: "image_url", image_url: { url: state.attachedFile.data } });
     }
     if (txt) msgContent.push({ type: "text", text: txt });
     else msgContent.push({ type: "text", text: "Analyse cette image en détail." });
@@ -2869,7 +2859,7 @@ async function sendMessage() {
     try {
       const agentTemp = state.agent?.temperature ?? model.temp;
       const agentMaxTok = state.agent?.maxTokens || 4096;
-      const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "Authorization": `Bearer ${state.apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({ model: state.model, messages: contextMessages, temperature: agentTemp, max_tokens: agentMaxTok })
@@ -3057,18 +3047,18 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown, sans texte avant ou apr�
   ]
 }`;
 
-  const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: "mistral-large-2512",
+      model: "openai/gpt-oss-120b",
       messages: [{ role: "user", content: prompt }],
       temperature: 0.8,
       max_tokens: 8000
     })
   });
 
-  if (!res.ok) throw new Error("API Mistral : " + res.status);
+  if (!res.ok) throw new Error("API Groq : " + res.status);
   const data = await res.json();
   const text = data.choices?.[0]?.message?.content || "";
   const clean = text.replace(/```json|```/g, '').trim();
@@ -3338,8 +3328,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   try {
     const savedModel = await db.get('settings', 'model');
-    if (savedModel) { state.model = savedModel.value; modelSel.value = state.model; }
-    else modelSel.value = state.model;
+    if (savedModel) state.model = savedModel.value;
+    if (!MODELS.some(m => m.id === state.model)) state.model = MODELS[0].id;
+    modelSel.value = state.model;
   } catch(e) {}
 
   // API Key
@@ -3730,6 +3721,7 @@ function bindEvents() {
     burgerBtn.onclick = (e) => {
       e.stopPropagation();
       mobileMenu.classList.toggle("open");
+      if (mobileMenu.classList.contains("open")) syncMobile();
     };
 
     // Sync mobile selects with desktop selects
