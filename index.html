@@ -2408,6 +2408,11 @@ async function renderArchives() {
   try {
     let chats = await db.getAll('chats') || [];
     chats = chats.sort((a, b) => (b.updated||0) - (a.updated||0));
+    let agentNames = {};
+    try {
+      const agentList = await db.getAll('agents') || [];
+      agentList.forEach(a => { agentNames[a.id] = a.name; });
+    } catch(err) {}
     if (archivesSearchQuery) {
       const q = archivesSearchQuery.toLowerCase();
       chats = chats.filter(c => (c.title||"").toLowerCase().includes(q) ||
@@ -2427,6 +2432,7 @@ async function renderArchives() {
         <div class="archive-item-content">
           <div class="archive-item-title">${escapeHtml(c.title||'Sans titre')}</div>
           <div class="archive-item-meta">
+            ${c.agentId && agentNames[c.agentId] ? `<span>◈ ${escapeHtml(agentNames[c.agentId])}</span>` : ''}
             <span>${msgCount} msg</span>
             <span>${date}</span>
           </div>
@@ -2638,14 +2644,26 @@ async function loadAgents() {
   } catch(e) { console.error("loadAgents:", e); }
 }
 
+async function setActiveAgent(ag) {
+  const hasContent = (state.messages||[]).some(m => m.role !== "system");
+  const switching = (state.agent?.id || null) !== (ag ? ag.id : null);
+  state.agent = ag;
+  $("#agent-select").value = ag?.id || "";
+  const mobSel = $("#agent-select-mob");
+  if (mobSel) mobSel.value = ag?.id || "";
+  if (switching && hasContent) {
+    await newChat();
+  } else {
+    const sys = (state.messages||[]).find(m => m.role === "system");
+    if (sys) { sys.content = buildSystemPrompt(); await saveChat(); renderMessages(); }
+  }
+}
+
 window.activateAgent = async id => {
   try {
     const ag = await db.get('agents', id);
     if (ag) {
-      state.agent = ag;
-      $("#agent-select").value = id;
-      const sys = (state.messages||[]).find(m => m.role === "system");
-      if (sys) { sys.content = buildSystemPrompt(); await saveChat(); renderMessages(); }
+      await setActiveAgent(ag);
       toast(`Agent "${ag.name}" activé`, "success");
       $("#agent-modal").classList.remove("active");
     }
@@ -3488,9 +3506,8 @@ function bindEvents() {
   // Agent select
   $("#agent-select").onchange = async e => {
     try {
-      state.agent = e.target.value ? await db.get('agents', e.target.value) : null;
-      const sys = (state.messages||[]).find(m => m.role === "system");
-      if (sys) { sys.content = buildSystemPrompt(); await saveChat(); renderMessages(); }
+      const ag = e.target.value ? await db.get('agents', e.target.value) : null;
+      await setActiveAgent(ag);
     } catch(err) { console.error(err); }
   };
 
@@ -3762,10 +3779,8 @@ function bindEvents() {
     if (mAgentSel) {
       mAgentSel.onchange = async e => {
         try {
-          state.agent = e.target.value ? await db.get('agents', e.target.value) : null;
-          $("#agent-select").value = e.target.value;
-          const sys = (state.messages||[]).find(m => m.role === "system");
-          if (sys) { sys.content = buildSystemPrompt(); await saveChat(); renderMessages(); }
+          const ag = e.target.value ? await db.get('agents', e.target.value) : null;
+          await setActiveAgent(ag);
         } catch(err) { console.error(err); }
       };
     }
