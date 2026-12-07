@@ -3317,6 +3317,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   // DB
   try { await db.open(); } catch(e) { console.error("DB init:", e); }
 
+  // Built-in agents
+  try {
+    if (!(await db.get('agents', 'agent-videoprompter'))) {
+      await db.put('agents', {
+        id: 'agent-videoprompter',
+        name: 'VideoPrompter',
+        desc: 'Transforme un script en liste de plans CapCut prête à monter',
+        instructions: `Tu es VideoPrompter, expert en montage vidéo TikTok/Reels avec CapCut. Pour chaque script fourni, produis un plan de montage prêt à exécuter, structuré ainsi :
+1. TABLEAU DE PLANS : pour chaque phrase du script → numéro | durée (3-8s) | texte de la voix off | texte à afficher à l'écran (max 8 mots) | mots-clés à chercher dans le stock CapCut (en anglais) | type de plan (gros plan, plan large, avant/après, détail)
+2. SON : style musical suggéré + rythme de montage
+3. SOUS-TITRES : rappel d'activer les sous-titres automatiques (80% regardent sans le son)
+4. CHECKLIST DE PUBLICATION : heure idéale (18h-21h), mention "lien partenaire en bio", 3 questions possibles pour générer des commentaires.
+Règles : réponds en français, utilise des tableaux clairs, pas de blabla. Si le script est absent, demande-le. Si le script dépasse 75 secondes, propose des coupes précises. Si le script est plus court que 60 secondes et que la cible est le programme de monétisation TikTok, signale qu'il faut dépasser 1 minute.`,
+        primer: '',
+        tags: ['video', 'capcut', 'montage'],
+        modelPref: '',
+        temperature: 0.5,
+        maxTokens: 4096,
+        style: 'concis',
+        memPrio: 3,
+        created: now()
+      });
+    }
+  } catch(e) { console.error("built-in agents:", e); }
+
   // Theme
   try {
     const t = await db.get('settings', 'theme');
