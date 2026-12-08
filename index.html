@@ -2915,7 +2915,8 @@ async function sendMessage() {
   }
 
   if (state.attachedFile && !isVision && !isAudio) {
-    toast("Ce modèle ne supporte pas les fichiers. Utilisez Pixtral Vision ou Voxtral pour audio.", "error");
+    const visionModel = MODELS.find(m => m.vision);
+    toast(visionModel ? `Ce modèle ne lit pas les images. Choisis le modèle « ${visionModel.name} » dans le menu du haut, puis renvoie.` : "Ce modèle ne lit pas les images.", "error");
     return;
   }
 
@@ -3374,7 +3375,7 @@ Règles : réponds en français, utilise des tableaux clairs, pas de blabla. Si 
     if (fileBtn) {
       const canUpload = m?.vision || m?.audio;
       fileBtn.style.opacity = canUpload ? '1' : '0.35';
-      fileBtn.title = canUpload ? `Joindre un fichier (${m.vision?'image':'audio'} supporté)` : 'Upload disponible avec Pixtral (images) ou Voxtral (audio)';
+      fileBtn.title = canUpload ? `Joindre un fichier (${m.vision?'image':'audio'} supporté)` : 'Les images ne marchent qu\'avec le modèle Vision — change de modèle en haut';
     }
   };
   updateFileBtn();
